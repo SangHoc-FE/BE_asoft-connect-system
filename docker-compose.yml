@@ -1,0 +1,21 @@
+version: "3.8"
+
+services:
+  asoft-connect-system:
+    build:
+      context: ../../mec2405004_mes_meiko_hoa_binh/1.SourceCode/1.BackEnd/asoft-connect-system
+      dockerfile: Dockerfile
+    container_name: asoft-connect-system
+    restart: unless-stopped
+    ports:
+      - "1141:8080"
+    volumes:
+      - ./.env:/app/.env
+      - ./logs:/app/logs
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10mb"
+        max-file: "3"
+    environment:
+      - TZ=Asia/Ho_Chi_Minh
